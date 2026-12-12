@@ -1,19 +1,31 @@
 // تمرين 5: الـ Arrays
 //
 // الـ array قايمة قيم: const nums = [4, 8, 15];
-//   nums[0]        اول عنصر
-//   nums.length    عدد العناصر
-//   nums.push(16)  تضيف في الاخر
-//   nums.map(n => n * 2)       array جديد
-//   nums.filter(n => n > 5)    العناصر اللي بتحقق شرط
-//   nums.reduce((total, n) => total + n, 0)   تجمع كله في قيمة واحدة
+// nums[0] اول عنصر
+// nums.length عدد العناصر
+// nums.push(16) تضيف في الاخر
+// nums.map(n => n * 2) array جديد
+// nums.filter(n => n > 5) العناصر اللي بتحقق شرط
+// nums.reduce((total, n) => total + n, 0) تجمع كله في قيمة واحدة
 //
 // الاول حاول بـ for عادي، وبعدين جرب بـ map / filter / reduce.
 
+function same(a, b) {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.length === b.length && a.every((item, i) => same(item, b[i]));
+  }
+  if (a && b && typeof a === "object" && typeof b === "object") {
+    const keysA = Object.keys(a).sort();
+    const keysB = Object.keys(b).sort();
+    return keysA.length === keysB.length && keysA.every((k, i) => k === keysB[i] && same(a[k], b[k]));
+  }
+  return a === b;
+}
+
 function check(name, actual, expected) {
+  const ok = same(actual, expected);
   const a = JSON.stringify(actual);
   const e = JSON.stringify(expected);
-  const ok = a === e;
   console.log(`${ok ? "PASS" : "FAIL"} - ${name}` + (ok ? "" : ` (طلع: ${a}، المطلوب: ${e})`));
 }
 

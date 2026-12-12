@@ -2,18 +2,30 @@
 //
 // الـ object بيجمع بيانات على شكل key: value.
 //
-//   const student = { name: "Ali", age: 20, skills: ["HTML", "CSS"] };
-//   student.name            // "Ali"
-//   student["age"]          // 20
-//   student.city = "Cairo"  // تضيف خاصية جديدة
-//   Object.keys(student)    // array باسماء الخصائص
+// const student = { name: "Ali", age: 20, skills: ["HTML", "CSS"] };
+// student.name // "Ali"
+// student["age"] // 20
+// student.city = "Cairo" // تضيف خاصية جديدة
+// Object.keys(student) // array باسماء الخصائص
 //
 // الـ array ممكن تحتوي objects، وده شكل الداتا في اغلب المواقع.
 
+function same(a, b) {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.length === b.length && a.every((item, i) => same(item, b[i]));
+  }
+  if (a && b && typeof a === "object" && typeof b === "object") {
+    const keysA = Object.keys(a).sort();
+    const keysB = Object.keys(b).sort();
+    return keysA.length === keysB.length && keysA.every((k, i) => k === keysB[i] && same(a[k], b[k]));
+  }
+  return a === b;
+}
+
 function check(name, actual, expected) {
+  const ok = same(actual, expected);
   const a = JSON.stringify(actual);
   const e = JSON.stringify(expected);
-  const ok = a === e;
   console.log(`${ok ? "PASS" : "FAIL"} - ${name}` + (ok ? "" : ` (طلع: ${a}، المطلوب: ${e})`));
 }
 
